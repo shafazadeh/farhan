@@ -1,0 +1,9 @@
+
+fastapi
+uvicorn[standard]
+langchain
+pydantic-settings
+sqlalchemy
+psycopg[binary]
+alembic
+redis

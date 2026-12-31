@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-app = FastAPI(title="Borhan API", version="0.1.0")
+app = FastAPI(title="farhan API", version="0.1.0")
 
 
 @app.get("/health")

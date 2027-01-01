@@ -1,50 +1,55 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+گزارش اثر همگام‌سازی
+تغییر نسخه: قالبِ بدون نسخه → 1.0.0
+اصول اصلاح‌شده: ندارد؛ این نخستین قانون اساسی پروژه است.
+بخش‌های افزوده‌شده: اصول بنیادین، محدودیت‌ها، گردش‌کار توسعه و حاکمیت.
+بخش‌های حذف‌شده: ندارد.
+پیگیری: تاریخ تصویب اولیه ثبت شود؛ جزئیات معماری از مسیر SDD و ADR مشخص شوند.
+-->
 
-## Core Principles
+# قانون اساسی فرهان
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## اصول بنیادین
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### I. توسعهٔ مبتنی بر SDD و زبان فارسی
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+هر تغییر محصولی باید با Software Design Description (SDD) و گردش‌کار GitHub Spec Kit پیش برود: نیازمندی‌ها در Specification تعریف شوند، Plan راهکار را تعیین کند و Tasks کار را به گام‌های قابل پیگیری بشکند. پیاده‌سازی پیش از روشن‌شدن و بازبینی این اسناد آغاز نمی‌شود. همهٔ مستندات، Specificationها، Planها، Tasks، گزارش‌ها و تعاملات Agent باید فارسی باشند. نام فایل‌ها، شناسه‌ها، کدها و اصطلاحات فنی به انگلیسی نوشته می‌شوند تا با ابزارها و قراردادهای فنی سازگار بمانند.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. معماری ماژولار و ساده
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+جهت معماری پروژه Modular Monolith با مرزهای روشن میان ماژول‌های دامنه است و معماری RAG نیز باید از اجزای قابل تفکیک و قابل ارزیابی تشکیل شود. وابستگی میان ماژول‌ها باید از قراردادهای مشخص عبور کند. انتخاب فناوری، پایگاه‌داده، مدل، ارائه‌دهنده یا روش استقرار از این اصل نتیجه‌گیری نمی‌شود و پیش از تثبیت باید در Specification یا ADR تأیید شود. هر پیچیدگی یا وابستگی تازه باید نیاز مشخصی را برآورده کند و هزینهٔ نگهداری آن توجیه‌پذیر باشد.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### III. محرمانگی قراردادها و جداسازی داده
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+محتوای قراردادهای کاربران نباید به‌صورت دائمی ذخیره شود. این ممنوعیت متن استخراج‌شده، قطعه‌ها، خلاصه‌ها، بردارها و نسخه‌های مشتق‌شده‌ای را نیز دربرمی‌گیرد که محتوای قرارداد را بازسازی یا افشا می‌کنند. دادهٔ موقت فقط برای پردازش لازم مجاز است و باید پس از پایان نیاز عملیاتی حذف شود؛ زمان‌بندی و سازوکار حذف در Specification تعیین می‌شود. داده‌های حقوقی عمومی باید از داده‌های خصوصی کاربران در ذخیره‌سازی، دسترسی، پردازش، بازیابی، حافظهٔ موقت و ثبت رویداد جدا بمانند. لاگ‌ها و خطاها نباید متن قرارداد، اسرار یا دادهٔ خصوصی را افشا کنند.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### IV. اعتبار و استنادپذیری دانش حقوقی
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+پاسخ حقوقی مبتنی بر RAG باید به منابع حقوقی قابل اعتبارسنجی متکی باشد. هر منبع باید تا حد امکان با مرجع صادرکننده، عنوان، حوزهٔ قضایی، تاریخ یا نسخه و محل دقیق استناد ثبت شود. ادعاهای حقوقی باید به منبع بازیابی‌شده پیوند روشن داشته باشند؛ منبع یا استناد نامعتبر، ناقص یا تأییدنشده نباید به‌عنوان مستند معتبر نمایش داده شود. در نبود پشتوانهٔ کافی، سامانه باید محدودیت شواهد را آشکار کند و منبع یا استناد نسازد.
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+### V. کیفیت سنجش‌پذیر و امنیت
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+تکنیک‌های RAG فقط بر پایهٔ Evaluation تکرارپذیر و مرتبط با کاربرد انتخاب یا تغییر می‌کنند. پیش از پذیرش یک تکنیک، Specification باید مجموعهٔ ارزیابی، معیارها، خط مبنا و شرط پذیرش مورد توافق را ثبت کند؛ بهبود باید با همان معیارها نشان داده شود. تغییرات کد باید آزمون‌های متناسب با رفتار و ریسک خود داشته باشند و کنترل‌های کیفیت خودکار پروژه را بگذرانند. اعتبارسنجی ورودی، حداقل دسترسی، نگهداری امن اسرار، مدیریت کنترل‌شدهٔ خطا و پالایش دادهٔ حساس در خروجی‌های عملیاتی الزامی است. خطاهای داخلی نباید جزئیات حساس یا ردپای اجرایی را به کاربر افشا کنند.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+## محدودیت‌ها
+
+- محتوای قرارداد کاربران و بازنمایی‌های قابل افشای آن در هیچ ذخیره‌سازی پایدار، پشتیبان‌گیری، لاگ، سامانهٔ پایش یا شاخص بازیابی نگهداری نمی‌شود.
+- دادهٔ حقوقی عمومی و دادهٔ خصوصی کاربران باید دارای مرزهای دسترسی و پردازش مستقل باشند؛ هر مسیر تبادل میان آن‌ها باید در Specification توجیه و کنترل شود.
+- هیچ چارچوب، زیرساخت، مدل، پایگاه‌داده یا ارائه‌دهنده‌ای صرفاً به‌دلیل حضور در اسکلت فعلی مخزن، تصمیم معماری تأییدشده محسوب نمی‌شود.
+- وابستگی مستقیم تازه باید ضرورت، سطح نگهداری، وضعیت امنیتی و جایگزین ساده‌تر آن را در Plan یا ADR توضیح دهد. وابستگی تکراری یا پیچیدگی فاقد نیاز ثبت‌شده پذیرفته نیست.
+
+## گردش‌کار توسعه
+
+- هر قابلیت یا تغییر رفتاری با Specification فارسی آغاز می‌شود و سپس Plan و Tasks فارسی آن تهیه و بازبینی می‌شوند. پیوند میان نیازمندی، تصمیم طراحی، کار و آزمون باید قابل دنبال‌کردن باشد.
+- تصمیم معماری پایدار یا تصمیمی که هزینهٔ تغییر قابل توجه دارد باید در قالب ADR فارسی در `docs/adr/` ثبت شود؛ ADR باید زمینه، گزینه‌ها، تصمیم، پیامدها و وضعیت تأیید را نشان دهد.
+- آزمون‌ها باید رفتار مورد انتظار، مرزهای ماژول، محرمانگی داده و مسیرهای خطای مرتبط با تغییر را پوشش دهند. معیارها و نتایج Evaluation مربوط به RAG باید ثبت‌پذیر و قابل بازتولید باشند.
+- بازبینی تغییر باید انطباق آن را با این قانون اساسی، Specification، امنیت داده، کیفیت آزمون و کنترل وابستگی‌ها بررسی کند. انحراف نیازمند توجیه و ثبت تصمیم است.
+- تمام خروجی‌های نوشتاری Agent در مخزن و تعاملات آن با کاربر باید فارسی باشند؛ کد، شناسه‌ها، نام فایل‌ها و اصطلاحات فنی انگلیسی می‌مانند.
+
+## حاکمیت
+
+این قانون اساسی بر رویه‌های توسعه و اسناد اجرایی پروژه حاکم است. هر تغییر در اصول یا قواعد آن باید در یک تغییر بازبینی‌پذیر پیشنهاد شود، دلیل و اثرش بیان شود و پیش از پذیرش به تأیید نگه‌دارندگان پروژه برسد. تغییرات معماری وابسته باید در Specification و در صورت لزوم ADR همگام شوند.
+
+نسخه‌گذاری از Semantic Versioning پیروی می‌کند: تغییر ناسازگار در اصول یا قواعد، افزایش MAJOR؛ افزودن یا گسترش معنادار اصل، افزایش MINOR؛ و شفاف‌سازی بدون تغییر تعهد، افزایش PATCH. در بازبینی هر تغییر محصولی یا معماری باید انطباق با اصول مرتبط بررسی شود؛ موارد نامنطبق باید اصلاح یا با تصمیم مستند و تأییدشده استثنا شوند.
+
+**نسخه**: 1.0.0 | **تصویب اولیه**: TODO(RATIFICATION_DATE): تاریخ تصویب اولیه باید ثبت شود | **آخرین اصلاح**: 2026-12-31

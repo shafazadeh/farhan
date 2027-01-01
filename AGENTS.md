@@ -1,15 +1,28 @@
-# Agent Instructions
+# دستورهای Agent
+
+## زبان و مرز اختیار
+
+- مستندات، Specification، Plan، Tasks، گزارش‌ها و پاسخ‌های Agent به کاربر باید فارسی باشند. نام فایل‌ها، شناسه‌ها، کدها و اصطلاحات فنی انگلیسی می‌مانند.
+- پیش از کار محصولی، Specification، Plan، Tasks و [Constitution](.specify/memory/constitution.md) مرتبط را بخوانید. تصمیم باز را بدون مجوز و شواهد به تصمیم تأییدشده تبدیل نکنید.
+- برای تعریف محصول، معماری کلان، RAG، ساختار، حریم خصوصی، توسعه و ADR به نقشهٔ مرجع در [README.md](README.md) مراجعه کنید؛ از تکثیر محتوای مرجع در گزارش‌ها خودداری کنید.
+- دامنهٔ درخواست را رعایت کنید؛ کار مستنداتی به‌تنهایی مجوز تغییر کد، وابستگی یا استقرار نیست.
 
 ## graphify
 
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+این پروژه ممکن است در `graphify-out/` گراف دانش شامل گره‌های کلیدی، اجتماع‌ها و رابطه‌های میان فایل‌ها داشته باشد.
 
-When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
+وقتی کاربر `/graphify` را وارد می‌کند، پیش از هر کار دیگری از مهارت یا دستورهای نصب‌شدهٔ graphify استفاده کنید.
 
-Rules:
-- When graphify-out/graph.json exists, run `graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
-- Dirty graphify-out/ files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
-- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
-- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+قواعد:
+
+- اگر `graphify-out/graph.json` وجود دارد، برای پرسش دربارهٔ کدبیس پیش از نخستین جست‌وجو یا خواندن فایل منبع، `graphify query "<question>"` را اجرا کنید. همین قاعده را در هر درخواست به Agent فرعی که کد را بررسی می‌کند بیاورید. فایل خام را فقط برای خط‌هایی بخوانید که گراف یا خواندن قبلی مشخص کرده است.
+- برای ارتباط دو مفهوم از `graphify path "<A>" "<B>"` و برای مفهوم متمرکز از `graphify explain "<concept>"` استفاده کنید. اگر پاسخ زیر heading در Markdown است، `graphify section "<heading>"` متن همان بخش را می‌دهد و نیازی به بازکردن فایل `.md` نیست. این دستورها زیرگراف محدودی برمی‌گردانند که معمولاً از `GRAPH_REPORT.md` یا خروجی خام جست‌وجو کوچک‌تر است.
+- فایل‌های گراف کثیف پس از hook یا به‌روزرسانی افزایشی طبیعی‌اند و دلیل رد graphify نیستند. فقط وقتی موضوع کار کهنگی/نادرستی خروجی گراف است یا کاربر صریحاً استفاده از آن را منع کرده، آن را کنار بگذارید.
+- اگر `graphify-out/wiki/index.md` وجود دارد، برای ناوبری گسترده از آن استفاده کنید.
+- `graphify-out/GRAPH_REPORT.md` را فقط برای مرور گستردهٔ معماری یا وقتی `query`، `path` و `explain` اطلاعات کافی نمی‌دهند بخوانید.
+- پس از تغییر کد، `graphify update .` را اجرا کنید تا گراف به‌روز شود. این دستور AST-only است.
+- اگر `graphify-out/graph.json` در مخزن commit شده باشد، هر build آن را یکجا بازنویسی می‌کند؛ diff بزرگ به‌تنهایی churn ناموجه نیست و نباید پیشنهاد حذف build یا نادیده‌گرفتن hookها شود.
+
+## ناسازگاری مسیر گراف
+
+مخزن فعلی `graft/` را در `.gitignore` به‌عنوان cache محلی قابل بازتولید معرفی می‌کند، درحالی‌که قواعد graphify بالا به `graphify-out/` ارجاع دارند. تا زمان بررسی و تصمیم نگه‌دارندگان، هیچ‌یک از این مسیرها را خودکار جایگزین دیگری نکنید.
